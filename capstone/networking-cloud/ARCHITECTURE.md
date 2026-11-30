@@ -97,11 +97,11 @@ All five NetworkPolicies are ingress-only. There is no egress policy, so DNS loo
 
 **Limits of this test:** it covers the `monitoring` to Flask path only. `allow-nginx-to-flask` and `allow-flask-to-postgres` were already limited to specific pod labels and ports and were not changed. `allow-ingress-to-nginx` has no `from:` rule, so any source can reach Nginx on port 80. That is intentional for the entry point.
 
-**Scrape check:** the Prometheus targets API (`evidence/prometheus-scrape-after.txt`) shows no Flask scrape target configured, so this policy currently protects an unused path. The test above shows the Prometheus server pod can still reach Flask on port 5000.
+**Scrape check:** after the change, the Prometheus targets API shows the Flask endpoint `http://10.42.0.97:5000/metrics` as `up`, last scraped at 12:06:34 UTC (about 30 minutes after the 11:36 UTC policy change). Evidence: `evidence/prometheus-scrape-after.txt`.
 
 ## 6. Scaling and availability
 
 
-- **Baseline:** one replica each of Nginx, Flask, and db. See `evidence/baseline.txt`.
+- **(baseline):** `nginx`, `flask`, and `db` each run one replica, and all three run on node `k3d-team6-agent-0` (see `evidence/pod-placement-baseline.txt`). `k3d-team6-agent-1` runs none of the app pods. At this baseline, losing `agent-0` takes down every tier, and stopping `agent-1` affects nothing. The node-failure drill therefore requires spreading the Flask and Nginx replicas across both agents first, and stopping the agent that does not host the database.
 
 - **Pending:** pod placement, HPA, PodDisruptionBudgets, memory budget and node-failure drill results will be added here once their evidence files exist.
