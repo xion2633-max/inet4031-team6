@@ -1,4 +1,4 @@
-=== BEFORE: Mon Nov 30 05:34:19 AM CST 2026 ===
+=== BEFORE: MON Nov 30 05:34:19 AM CST 2026 ===
 spec:
   ingress:
   - from:
@@ -47,5 +47,5 @@ exit: 1
 {"status":"ok"}
 exit: 0
 
-Summary: dns-debug in monitoring was previously allowed, now times out.
+Summary: dns-debug in monitoring was previously allowed, now refused (Connection refused, exit 1).
 Prometheus server pod unchanged. Scrape path preserved.
