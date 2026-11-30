@@ -48,4 +48,4 @@ exit: 1
 exit: 0
 
 Summary: dns-debug in monitoring was previously allowed, now refused (Connection refused, exit 1).
-Prometheus server pod unchanged. Scrape path preserved.
+Prometheus server pod unchanged. Prometheus server can still reach Flask on port 5000.
