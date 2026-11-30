@@ -1,0 +1,51 @@
+=== BEFORE: Mon Nov 30 05:34:19 AM CST 2026 ===
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: monitoring
+    ports:
+    - port: 5000
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app: flask
+  policyTypes:
+  - Ingress
+--- dns-debug (monitoring) -> flask ---
+{"status":"ok"}
+exit: 0
+--- Prometheus server -> flask ---
+{"status":"ok"}
+exit: 0
+
+=== AFTER: Mon Nov 30 05:36:20 AM CST 2026 ===
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: monitoring
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/component: server
+          app.kubernetes.io/name: prometheus
+    ports:
+    - port: 5000
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app: flask
+  policyTypes:
+  - Ingress
+--- dns-debug (monitoring) -> flask ---
+wget: can't connect to remote host (10.43.37.32): Connection refused
+command terminated with exit code 1
+exit: 1
+--- Prometheus server -> flask ---
+{"status":"ok"}
+exit: 0
+
+Summary: dns-debug in monitoring was previously allowed, now times out.
+Prometheus server pod unchanged. Scrape path preserved.

@@ -14,6 +14,10 @@ spec:
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: monitoring
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+              app.kubernetes.io/component: server
       ports:
-        - protocol: TCP
-          port: 5000
+        - port: 5000
+          protocol: TCP
