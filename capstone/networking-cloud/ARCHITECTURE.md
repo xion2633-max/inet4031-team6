@@ -25,9 +25,6 @@ flowchart LR
     PROM["prometheus-server pod"]
   end
   PROM -. "scrape :5000<br/>allow-prometheus-to-flask" .-> FL
-
-  HPA["HPA (TODO: add once deployed)"] -.-> FL
-  PDB["PDBs (TODO: add once deployed)"] -.-> FL
 ```
 
 Pod IPs are from `kubectl get endpoints -n default` and change when pods are rescheduled.
