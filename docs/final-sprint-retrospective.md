@@ -29,6 +29,10 @@ We would also make sure everyone verifies their environment access early so less
 
 ## Final Results
 
-The team has verified the existing Kubernetes environment, organized the success criteria in GitHub, and started completing the required documentation. The final implementation, performance testing, and resilience testing are still being completed.
+Our team completed most of the final sprint's success criteria, including replica scaling under increased load, pod disruption budgets, request tracing, network policy improvements, and memory budget verification.
 
-This section will be updated with the final results after the remaining tasks are finished.
+We also completed the infrastructure baseline, runbook, and tool version documentation. These tasks helped us better understand how to maintain, troubleshoot, and reproduce our infrastructure.
+
+At the time of this retrospective, 34 of the 39 project board tasks have been completed. The remaining work includes the three-minute resilience drill, architecture documentation, README instructions, and rebuild documentation.
+
+Overall, our team made significant progress throughout the sprint and gained practical experience managing a Kubernetes environment while collaborating through GitHub.
