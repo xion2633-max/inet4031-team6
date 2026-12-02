@@ -87,10 +87,9 @@ Success criteria:
 - HTTP request should fail less than 1% of the time. 
 
 ## What We Changed and Why
-Routes and pages. New API endpoints, a JSON version of a page, a search or filter, a ticket detail view, a dashboard page.
-The data model. New columns (category, severity, assignee, resolved_at), new tables (comments, audit log, users), indexes.
-The generator and seed data. Write your own generator, give it realistic patterns, change what it produces.
-New small services. A second container that does one job (a classifier, a summary endpoint, an exporter), with its own Service and NetworkPolicy.
-Behavior. Validation, authentication, rate limiting, caching, a /ready endpoint that differs from /health, a /metrics endpoint.
-The UI. Templates and styles, if your section's app has them.
+Our changes would include all scalability and reliability improvements while keeping the current platform so the application continues working with the existing scripts. 
+The /health endpoint would return in HTTP 200 to make every pod have its own request and limits. 
+This should help with the VM’s memory allocation. All credentials are kept in .env.example instead of being on git. 
+Changes must be made using the pull request to ensure that the change does not break the entirety of the system. 
+Using sudo is avoided to keep every team member's environment the same, restricting any major changes. Our team will continue to use our assigned ports to keep interruptions from other ports happening. 
 
