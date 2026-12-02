@@ -1638,3 +1638,35 @@ flask-568ccc9777-s9m7d   1/1     Running   6 (47m ago)   19d   10.42.0.107   k3d
 nginx-846588d4d9-99st6   1/1     Running   0             79m   10.42.1.73    k3d-team6-agent-1    <none>           <none>
 nginx-846588d4d9-v66vz   1/1     Running   0             79m   10.42.2.46    k3d-team6-server-0   <none>           <none>
 
+Wed Dec  2 04:19:03 PM CST 2026
+NAME                     READY   STATUS    RESTARTS      AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+db-78bcbc9bd4-5mwn4      1/1     Running   4 (47m ago)   19d   10.42.0.110   k3d-team6-agent-0    <none>           <none>
+flask-568ccc9777-6hc7k   1/1     Running   0             73m   10.42.2.48    k3d-team6-server-0   <none>           <none>
+flask-568ccc9777-s9m7d   1/1     Running   6 (47m ago)   19d   10.42.0.107   k3d-team6-agent-0    <none>           <none>
+nginx-846588d4d9-99st6   1/1     Running   0             79m   10.42.1.73    k3d-team6-agent-1    <none>           <none>
+nginx-846588d4d9-v66vz   1/1     Running   0             79m   10.42.2.46    k3d-team6-server-0   <none>           <none>
+
+Wed Dec  2 04:19:19 PM CST 2026
+NAME                     READY   STATUS    RESTARTS      AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+db-78bcbc9bd4-5mwn4      1/1     Running   4 (47m ago)   19d   10.42.0.110   k3d-team6-agent-0    <none>           <none>
+flask-568ccc9777-6hc7k   1/1     Running   0             73m   10.42.2.48    k3d-team6-server-0   <none>           <none>
+flask-568ccc9777-s9m7d   1/1     Running   6 (47m ago)   19d   10.42.0.107   k3d-team6-agent-0    <none>           <none>
+nginx-846588d4d9-99st6   1/1     Running   0             79m   10.42.1.73    k3d-team6-agent-1    <none>           <none>
+nginx-846588d4d9-v66vz   1/1     Running   0             79m   10.42.2.46    k3d-team6-server-0   <none>           <none>
+
+Wed Dec  2 04:19:34 PM CST 2026
+NAME                     READY   STATUS    RESTARTS      AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+db-78bcbc9bd4-5mwn4      1/1     Running   4 (47m ago)   19d   10.42.0.110   k3d-team6-agent-0    <none>           <none>
+flask-568ccc9777-6hc7k   1/1     Running   0             73m   10.42.2.48    k3d-team6-server-0   <none>           <none>
+flask-568ccc9777-s9m7d   1/1     Running   6 (47m ago)   19d   10.42.0.107   k3d-team6-agent-0    <none>           <none>
+nginx-846588d4d9-99st6   1/1     Running   0             80m   10.42.1.73    k3d-team6-agent-1    <none>           <none>
+nginx-846588d4d9-v66vz   1/1     Running   0             80m   10.42.2.46    k3d-team6-server-0   <none>           <none>
+
+Wed Dec  2 04:19:49 PM CST 2026
+NAME                     READY   STATUS    RESTARTS      AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+db-78bcbc9bd4-5mwn4      1/1     Running   4 (48m ago)   19d   10.42.0.110   k3d-team6-agent-0    <none>           <none>
+flask-568ccc9777-6hc7k   1/1     Running   0             74m   10.42.2.48    k3d-team6-server-0   <none>           <none>
+flask-568ccc9777-s9m7d   1/1     Running   6 (48m ago)   19d   10.42.0.107   k3d-team6-agent-0    <none>           <none>
+nginx-846588d4d9-99st6   1/1     Running   0             80m   10.42.1.73    k3d-team6-agent-1    <none>           <none>
+nginx-846588d4d9-v66vz   1/1     Running   0             80m   10.42.2.46    k3d-team6-server-0   <none>           <none>
+
