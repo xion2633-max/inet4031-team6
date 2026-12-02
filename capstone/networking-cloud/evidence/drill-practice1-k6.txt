@@ -1,0 +1,75 @@
+time="2026-12-02T15:28:03-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:03-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:03-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:04-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:05-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:09-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:10-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:10-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:12-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:13-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:16-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:17-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:17-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:18-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:21-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:24-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:24-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:25-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:26-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:28-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:30-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:30-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:32-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:32-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:34-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:36-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:39-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:39-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:40-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:42-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:45-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:46-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:46-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:50-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:51-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:52-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:52-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:52-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T15:28:56-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=3.40%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1294   4.299021/s
+    checks_succeeded...: 96.59% 1250 out of 1294
+    checks_failed......: 3.40%  44 out of 1294
+
+    ✗ status is 200
+      ↳  96% — ✓ 1250 / ✗ 44
+
+    HTTP
+    http_req_duration..............: avg=161.5ms min=1.25ms med=6.08ms max=5s p(90)=9.42ms p(95)=11.43ms
+      { expected_response:true }...: avg=11.16ms min=1.48ms med=6.01ms max=2s p(90)=8.98ms p(95)=9.91ms 
+    http_req_failed................: 3.40%  44 out of 1294
+    http_reqs......................: 1294   4.299021/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.16s   min=1s     med=1s     max=6s p(90)=1.01s  p(95)=1.01s  
+    iterations.....................: 1294   4.299021/s
+    vus............................: 2      min=2          max=5
+    vus_max........................: 5      min=5          max=5
+
+    NETWORK
+    data_received..................: 215 kB 715 B/s
+    data_sent......................: 98 kB  327 B/s
+
+
+
+time="2026-12-02T15:32:08-06:00" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"
