@@ -1,0 +1,21 @@
+# Flask autoscaler (Networking and Cloud capstone, Team 6)
+# minReplicas 2: one pod can be lost to a node failure while another keeps serving.
+# maxReplicas 4: track cap for Flask (memory budget).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: flask
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: flask
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50
