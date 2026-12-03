@@ -1,0 +1,36 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=1.23%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1371   4.556487/s
+    checks_succeeded...: 98.76% 1354 out of 1371
+    checks_failed......: 1.23%  17 out of 1371
+
+    ✗ status is 200
+      ↳  98% — ✓ 1354 / ✗ 17
+
+    HTTP
+    http_req_duration..............: avg=93.99ms min=2.55ms med=6.12ms max=3s p(90)=10.04ms p(95)=14.85ms
+      { expected_response:true }...: avg=57.44ms min=2.55ms med=6.1ms  max=2s p(90)=9.74ms  p(95)=12.21ms
+    http_req_failed................: 1.23%  17 out of 1371
+    http_reqs......................: 1371   4.556487/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.09s   min=1s     med=1s     max=4s p(90)=1.01s   p(95)=1.01s  
+    iterations.....................: 1371   4.556487/s
+    vus............................: 5      min=5          max=5
+    vus_max........................: 5      min=5          max=5
+
+    NETWORK
+    data_received..................: 237 kB 788 B/s
+    data_sent......................: 104 kB 346 B/s
+
+
+
+time="2026-12-02T18:54:08-06:00" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"
