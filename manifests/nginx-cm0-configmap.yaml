@@ -1,11 +1,25 @@
 apiVersion: v1
 data:
   nginx.conf: |-
+    # Flask is listed 3 times on purpose: each entry is the same Service,
+    # so a retry makes a new connection and Kubernetes picks a pod again.
+    # If a pod on a stopped node does not answer within 1s, nginx retries
+    # instead of hanging until the client gives up (node drill, criterion 2).
+    upstream flask_backend {
+        server flask:5000 max_fails=0;
+        server flask:5000 max_fails=0;
+        server flask:5000 max_fails=0;
+    }
+
     server {
         listen 80;
 
         location / {
-            proxy_pass http://flask:5000;
+            proxy_pass http://flask_backend;
+            proxy_connect_timeout 1s;
+            proxy_next_upstream error timeout http_502 http_503 http_504;
+            proxy_next_upstream_tries 3;
+            proxy_next_upstream_timeout 4s;
             proxy_set_header Host $host;
             proxy_set_header X-Real-IP $remote_addr;
         }
