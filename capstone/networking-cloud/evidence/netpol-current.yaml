@@ -1,0 +1,121 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-flask-to-postgres","namespace":"default"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"flask"}}}],"ports":[{"port":5432,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"db"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-10-31T15:14:32Z"
+    generation: 1
+    name: allow-flask-to-postgres
+    namespace: default
+    resourceVersion: "694813"
+    uid: 6f7f0968-5997-4321-9078-eb31567b7967
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: flask
+      ports:
+      - port: 5432
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: db
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-ingress-to-nginx","namespace":"default"},"spec":{"ingress":[{"ports":[{"port":80,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"nginx"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-10-31T15:14:33Z"
+    generation: 1
+    name: allow-ingress-to-nginx
+    namespace: default
+    resourceVersion: "694814"
+    uid: 635aefe7-0c55-47e6-bd27-fd69e6f6ab8f
+  spec:
+    ingress:
+    - ports:
+      - port: 80
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: nginx
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-nginx-to-flask","namespace":"default"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"nginx"}}}],"ports":[{"port":5000,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"flask"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-10-31T15:13:03Z"
+    generation: 1
+    name: allow-nginx-to-flask
+    namespace: default
+    resourceVersion: "694767"
+    uid: bd49711b-ef7d-4286-84d0-e76dff772858
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: nginx
+      ports:
+      - port: 5000
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: flask
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-prometheus-to-flask","namespace":"default"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"monitoring"}}}],"ports":[{"port":5000,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"flask"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-10-31T15:14:33Z"
+    generation: 1
+    name: allow-prometheus-to-flask
+    namespace: default
+    resourceVersion: "694815"
+    uid: d8968e47-8c34-42dc-b099-c5ffe9ed8fc3
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: monitoring
+      ports:
+      - port: 5000
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: flask
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-ingress","namespace":"default"},"spec":{"podSelector":{},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-10-31T15:08:55Z"
+    generation: 1
+    name: default-deny-ingress
+    namespace: default
+    resourceVersion: "694627"
+    uid: e5aa40f2-8f71-40b8-a063-a6053317555b
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+kind: List
+metadata:
+  resourceVersion: ""

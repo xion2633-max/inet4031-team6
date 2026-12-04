@@ -1,0 +1,4 @@
+NAME                     READY   STATUS    RESTARTS          AGE   IP            NODE                NOMINATED NODE   READINESS GATES
+db-78bcbc9bd4-5mwn4      1/1     Running   2 (6d10h ago)     17d   10.42.0.101   k3d-team6-agent-0   <none>           <none>
+flask-568ccc9777-s9m7d   1/1     Running   4                 17d   10.42.0.97    k3d-team6-agent-0   <none>           <none>
+nginx-6745b77df6-gt5h4   1/1     Running   149 (6d10h ago)   44d   10.42.0.100   k3d-team6-agent-0   <none>           <none>
