@@ -1,0 +1,84 @@
+time="2026-12-02T17:53:12-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:13-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:14-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:14-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:14-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:15-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": request timeout"
+time="2026-12-02T17:53:15-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:15-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:15-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:16-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:16-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:16-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:16-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:17-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:17-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:17-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:18-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:18-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:18-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:19-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:19-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:19-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:20-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:20-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:21-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:21-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:22-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:22-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:23-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:24-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:27-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:27-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:28-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:28-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:29-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:29-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:30-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:30-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:31-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:31-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:32-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:32-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:33-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:33-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:34-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:34-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:35-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+time="2026-12-02T17:53:35-06:00" level=warning msg="Request Failed" error="Get \"http://localhost:8096/health\": EOF"
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=4.58%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1373   4.561527/s
+    checks_succeeded...: 95.41% 1310 out of 1373
+    checks_failed......: 4.58%  63 out of 1373
+
+    ✗ status is 200
+      ↳  95% — ✓ 1310 / ✗ 63
+
+    HTTP
+    http_req_duration..............: avg=94.87ms min=735.83µs med=5.73ms max=5s p(90)=9.46ms p(95)=14.03ms
+      { expected_response:true }...: avg=51.21ms min=2.64ms   med=5.75ms max=2s p(90)=9.26ms p(95)=11.53ms
+    http_req_failed................: 4.58%  63 out of 1373
+    http_reqs......................: 1373   4.561527/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.09s   min=1s       med=1s     max=6s p(90)=1.01s  p(95)=1.01s  
+    iterations.....................: 1373   4.561527/s
+    vus............................: 1      min=1          max=5
+    vus_max........................: 5      min=5          max=5
+
+    NETWORK
+    data_received..................: 229 kB 760 B/s
+    data_sent......................: 104 kB 347 B/s
+
+
+
+time="2026-12-02T17:57:20-06:00" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"

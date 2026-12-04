@@ -119,7 +119,7 @@ Week 9 baseline for reference: about 4.77 requests/sec, P50 46.48 ms, P95 62.24 
 - Debug pods need a memory limit of 64Mi or less and must be deleted afterward.
 
 
-## Criterion 2: Node Failure Drill (not run yet)
+## Criterion 2: Node Failure Drill
 
 Run only after nginx has 2+ pods on different nodes and readiness probes are in place. Tell the team before starting, since it stops one of our nodes.
 
@@ -143,3 +143,32 @@ Terminal 3 (about 30 seconds after k6 starts):
 
 Rules: only stop k3d-team6-agent-0 or k3d-team6-agent-1. Never stop the server node or the load balancer. Always start the node again.
 Pass: k6 summary shows http_req_failed under 1%.
+
+### Drill Results (Dec 2, Saad)
+
+Every run: k6 drill.js (5 users, 5 min, /health on port 8096), agent-0 stopped for over 3 minutes, then started again.
+
+| Run | What we changed | Node down | Failed requests | Fail rate |
+|---|---|---|---|---|
+| Practice 1 | Starting setup: 2 nginx pods, readiness probes | 3m29s | 44 / 1294 | 3.40% |
+| Practice 2 | Added nginx retry to Flask (proxy_next_upstream) | 3m55s | 63 / 1373 | 4.58% |
+| Practice 3 | 3 nginx pods (one per node) + externalTrafficPolicy: Local | 3m27s | 15 / 1393 | 1.07% |
+| Practice 4 | Same as Practice 3, run again to check | 3m21s | 17 / 1371 | 1.23% |
+
+Evidence: evidence/drill-practice1-4 (k6, pods, times) and evidence/serverlb-config.txt
+
+**Result:** Failures dropped about 75%, from 4.58% to about 1.15% (average of runs 3 and 4). Runs 3 and 4 were close to each other, so the result is repeatable and not luck. We did not reach the under 1% target.
+
+**Why each change helped:**
+- Practice 2 got worse because one of the 2 nginx pods was on the node we stopped. The Flask retry can't help if nginx itself is down.
+- 3 nginx pods means every node has its own nginx. externalTrafficPolicy: Local makes each node only send traffic to its own nginx, so working nodes never forward traffic to the dead node.
+
+**Why it stays around 1%:**
+- The k3d load balancer (k3d-team6-serverlb) is a TCP (layer 4) load balancer. See serverlb-config.txt.
+- It can only skip a dead node when it first opens a connection (proxy_connect_timeout 2s, max_fails=1).
+- It can't retry requests on a connection that is already open. When agent-0 stops, connections already going through it just hang (proxy_timeout 600), and k6 marks those requests failed after 5 seconds.
+- The load balancer is a k3d container on the shared VM. Our rules say not to change it, so this is the limit of what we can fix.
+
+**What would fix it in a real setup:** a layer 7 (HTTP) load balancer with health checks that can retry failed requests, or using more than one load balancer so one dead node doesn't affect live connections.
+
+TA (Wendy) said on Dec 2 that ~1% is acceptable if we explain it with numbers.
