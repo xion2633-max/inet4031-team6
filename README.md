@@ -21,6 +21,7 @@ observability, security hardening, and backup/recovery.
 | Milka D Tessema|
 | Ayden v Chhunn|
 | Trisha Xiong |
+| Saad Ali |
 
 See `team-charter.md` for role assignments and the 7-sprint rotation schedule.
 
@@ -97,7 +98,7 @@ docker info
 Create a new k3d cluster with the required port mapping.
 
 ```
-k3d cluster create team6 \
+k3d cluster create team6 --agents 2 \
   -p "8096:80@loadbalancer" \
   --k3s-arg "--disable=traefik@server:0"
 ```
@@ -106,7 +107,7 @@ Verify the cluster:
 
 ```
 k3d cluster list
-kubectl config current-con
+kubectl config current-context
 kubectl get nodes -o wide
 ```
 
@@ -284,7 +285,7 @@ kubectl top nodes \
   | tee capstone/networking-cloud/evidence/node-resources.txt
 ```
 
-The Flask deployment should scale between 1 and 5 replicas based on CPU utilization, as configured in `flask-hpa.yaml`.
+The Flask deployment should scale between 2 and 4 replicas based on CPU utilization, as configured in `flask-hpa.yaml`.
 
 After the test, verify the final replica count:
 
@@ -305,7 +306,7 @@ k6 run capstone/networking-cloud/k6/drill.js \
   | tee capstone/networking-cloud/evidence/node-failure-drill.txt
 ```
 
-Follow the node-stop and recovery procedure documented for the appropriate environment.
+While k6 is running, stop one agent node for at least 3 minutes, then start it again. The exact commands and our results are in `capstone/networking-cloud/NOTES.md` (Criterion 2). Only stop `k3d-team6-agent-0` or `k3d-team6-agent-1`, never the server or load balancer.
 
 Monitor node status and save the results:
 
