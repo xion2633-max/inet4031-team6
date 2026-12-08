@@ -106,7 +106,7 @@ Verify the cluster:
 
 ```
 k3d cluster list
-kubectl config current-context
+kubectl config current-con
 kubectl get nodes -o wide
 ```
 
@@ -161,7 +161,7 @@ If error occurs:
 ```
 kubectl patch deployment flask \
   --type strategic \
-  --patch-file manifests/flask-securitycontext-patch.yaml
+  --patch-file manifests/flask-securitycon-patch.yaml
 ```
 
 This directory contains the application's Kubernetes resources, including:
@@ -175,7 +175,7 @@ This directory contains the application's Kubernetes resources, including:
 - Network policies.
 - Role-based access control resources.
 
-**Note:** If `flask-securitycontext-patch.yaml` is a patch fragment rather than a standalone Kubernetes resource, it must be applied through its intended patch mechanism instead of included in the directory-wide apply command.
+**Note:** If `flask-securitycon-patch.yaml` is a patch fragment rather than a standalone Kubernetes resource, it must be applied through its intended patch mechanism instead of included in the directory-wide apply command.
 
 ## 6. Verify Deployments
 
@@ -240,13 +240,13 @@ The project includes k6 tests for measuring baseline performance and demonstrati
 
 Run the baseline test to measure application performance under normal traffic:
 
-```bash
+```
 k6 run capstone/networking-cloud/k6/baseline.js
 ```
 
 Save the baseline test output in the evidence directory:
 
-```bash
+```
 k6 run capstone/networking-cloud/k6/baseline.js \
   | tee capstone/networking-cloud/evidence/baseline-test.txt
 ```
@@ -262,21 +262,21 @@ k6 run load-test.js \
 
 In a separate terminal, monitor the Horizontal Pod Autoscaler and save its scaling history:
 
-```bash
+```
 kubectl get hpa -w \
   | tee capstone/networking-cloud/evidence/hpa-scaling.txt
 ```
 
 Monitor pod scaling and save the results:
 
-```bash
+```
 kubectl get pods -w \
   | tee capstone/networking-cloud/evidence/pod-scaling.txt
 ```
 
 Monitor CPU and memory utilization:
 
-```bash
+```
 kubectl top pods \
   | tee capstone/networking-cloud/evidence/pod-resources.txt
 
@@ -288,7 +288,7 @@ The Flask deployment should scale between 1 and 5 replicas based on CPU utilizat
 
 After the test, verify the final replica count:
 
-```bash
+```
 kubectl get deployment flask \
   | tee capstone/networking-cloud/evidence/final-flask-replicas.txt
 
@@ -300,7 +300,7 @@ kubectl get hpa \
 
 Run the node failure drill:
 
-```bash
+```
 k6 run capstone/networking-cloud/k6/drill.js \
   | tee capstone/networking-cloud/evidence/node-failure-drill.txt
 ```
@@ -309,21 +309,21 @@ Follow the node-stop and recovery procedure documented for the appropriate envir
 
 Monitor node status and save the results:
 
-```bash
+```
 kubectl get nodes -w \
   | tee capstone/networking-cloud/evidence/node-status.txt
 ```
 
 Monitor pod placement and recovery:
 
-```bash
+```
 kubectl get pods -o wide -w \
   | tee capstone/networking-cloud/evidence/pod-recovery.txt
 ```
 
 Monitor the application endpoint:
 
-```bash
+```
 curl -i http://localhost:8096/health \
   2>&1 | tee capstone/networking-cloud/evidence/node-failure-health-check.txt
 ```
@@ -336,7 +336,7 @@ Record failure timestamps, recovery timestamps, and application availability.
 
 Save test results and supporting evidence in:
 
-```text
+```
 capstone/networking-cloud/evidence/
 ```
 
@@ -353,7 +353,7 @@ Evidence should include:
 
 To review the collected evidence files:
 
-```bash
+```
 ls -lh capstone/networking-cloud/evidence/
 ```
 
@@ -372,13 +372,13 @@ The following files provide additional project information:
 
 When finished testing, delete the k3d cluster:
 
-```bash
+```
 k3d cluster delete team6
 ```
 
 Verify that it has been removed:
 
-```bash
+```
 k3d cluster list
 ```
 
