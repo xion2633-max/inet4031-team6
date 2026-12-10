@@ -21,6 +21,7 @@ observability, security hardening, and backup/recovery.
 | Milka D Tessema|
 | Ayden v Chhunn|
 | Trisha Xiong |
+| Saad Ali |
 
 See `team-charter.md` for role assignments and the 7-sprint rotation schedule.
 
@@ -180,7 +181,7 @@ kubectl apply -f manifests/
 
 kubectl patch deployment flask \
   --type strategic \
-  --patch-file manifests/flask-securitycontext-patch.yaml
+  --patch-file manifests/flask-securitycon-patch.yaml
 ```
 
 This directory contains the application's Kubernetes resources, including:
@@ -194,7 +195,7 @@ This directory contains the application's Kubernetes resources, including:
 - Network policies.
 - Role-based access control resources.
 
-**Note:** If `flask-securitycontext-patch.yaml` is a patch fragment rather than a standalone Kubernetes resource, it must be applied through its intended patch mechanism instead of included in the directory-wide apply command.
+**Note:** If `flask-securitycon-patch.yaml` is a patch fragment rather than a standalone Kubernetes resource, it must be applied through its intended patch mechanism instead of included in the directory-wide apply command.
 
 ## 7. Verify Deployments
 
@@ -312,7 +313,7 @@ kubectl top pods
 kubectl top nodes
 ```
 
-The Flask deployment should scale between 1 and 5 replicas based on CPU utilization, as configured in `flask-hpa.yaml`.
+The Flask deployment should scale between 2 and 4 replicas based on CPU utilization, as configured in `flask-hpa.yaml`.
 
 After the test, verify the final replica count:
 
