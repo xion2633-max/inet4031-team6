@@ -67,6 +67,19 @@ document as each week's wiki directions require.
 2. Consult with your team's System Admin and QA roles.
 3. Contact the course instructor if blocked.
 
+# Environment Checkpoint
+
+```
+export N=6
+k3d cluster list
+kubectl get nodes -o wide
+kubectl get deploy,svc,pods -n default
+kubectl get networkpolicy -n default
+kubectl get pods -n monitoring
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:$((8090 + N))/health
+kubectl top nodes
+```
+
 # How to Run This Project
 
 ## 1. Clone the Repository
