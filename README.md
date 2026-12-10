@@ -121,7 +121,7 @@ Verify the cluster:
 
 ```
 k3d cluster list
-kubectl config current-con
+kubectl config current-context
 kubectl get nodes -o wide
 ```
 
