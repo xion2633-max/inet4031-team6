@@ -1,28 +1,26 @@
 NAME    READY   UP-TO-DATE   AVAILABLE   AGE
-db      1/1     1            1           19m
-flask   2/2     2            2           19m
-nginx   3/3     3            3           19m
+db      1/1     1            1           4m14s
+flask   2/2     2            2           4m14s
+nginx   3/3     3            3           4m13s
 NAMESPACE     NAME                                             CPU(cores)   MEMORY(bytes)   
-default       db-78bcbc9bd4-bqpvh                              1m           29Mi            
-default       flask-d9cfd7686-hxt85                            2m           40Mi            
-default       flask-d9cfd7686-m9g52                            1m           24Mi            
-default       flask-d9cfd7686-tn5ds                            1m           30Mi            
-default       flask-d9cfd7686-z695g                            1m           27Mi            
-default       nginx-846588d4d9-gszfj                           1m           2Mi             
-default       nginx-846588d4d9-hp5d5                           1m           2Mi             
-default       nginx-846588d4d9-n5phv                           1m           2Mi             
-kube-system   coredns-8db54c48d-85xsl                          3m           35Mi            
-kube-system   local-path-provisioner-5d9d9885bc-m9642          1m           12Mi            
-kube-system   metrics-server-786d997795-khm7r                  4m           33Mi            
-kube-system   svclb-nginx-170cc136-p46mm                       0m           0Mi             
-kube-system   svclb-nginx-170cc136-s6lth                       0m           0Mi             
-kube-system   svclb-nginx-170cc136-xcc59                       0m           0Mi             
-monitoring    prometheus-kube-state-metrics-798fb7d7b8-kfvrm   1m           38Mi            
-monitoring    prometheus-server-54c89dbbb-45sc6                4m           95Mi            
+default       db-78bcbc9bd4-sm929                              23m          27Mi            
+default       flask-d9cfd7686-qfv7f                            8m           36Mi            
+default       flask-d9cfd7686-vscsn                            6m           36Mi            
+default       nginx-846588d4d9-l5fhn                           1m           2Mi             
+default       nginx-846588d4d9-t76bc                           1m           2Mi             
+default       nginx-846588d4d9-zmz6z                           1m           2Mi             
+kube-system   coredns-8db54c48d-bzf5f                          3m           31Mi            
+kube-system   local-path-provisioner-5d9d9885bc-bz45j          1m           16Mi            
+kube-system   metrics-server-786d997795-jzrh4                  3m           40Mi            
+kube-system   svclb-nginx-48c42d49-6nw94                       0m           0Mi             
+kube-system   svclb-nginx-48c42d49-sllkk                       0m           0Mi             
+kube-system   svclb-nginx-48c42d49-v6hzt                       0m           0Mi             
+monitoring    prometheus-kube-state-metrics-798fb7d7b8-ps47l   1m           31Mi            
+monitoring    prometheus-server-54c89dbbb-cg5vv                3m           86Mi            
 NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
-k3d-team6-agent-0    35m          3%       278Mi           17%         
-k3d-team6-agent-1    29m          2%       219Mi           14%         
-k3d-team6-server-0   39m          3%       386Mi           24%         
+k3d-team6-agent-0    42m          4%       204Mi           13%         
+k3d-team6-agent-1    22m          2%       206Mi           13%         
+k3d-team6-server-0   33m          3%       422Mi           26%         
                total        used        free      shared  buff/cache   available
-Mem:           1.5Gi       1.0Gi        34Mi        17Mi       629Mi       558Mi
-Swap:          2.0Gi       1.3Gi       716Mi
+Mem:           1.5Gi       975Mi        70Mi        18Mi       631Mi       595Mi
+Swap:          2.0Gi       1.6Gi       435Mi

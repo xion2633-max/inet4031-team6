@@ -1,14 +1,13 @@
 NAME    REFERENCE          TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
-flask   Deployment/flask   cpu: 1%/50%   2         4         2          11m
-flask   Deployment/flask   cpu: 2%/50%   2         4         2          11m
-flask   Deployment/flask   cpu: 1%/50%   2         4         2          11m
-flask   Deployment/flask   cpu: 2%/50%   2         4         2          11m
-flask   Deployment/flask   cpu: 15%/50%   2         4         2          12m
-flask   Deployment/flask   cpu: 36%/50%   2         4         2          12m
-flask   Deployment/flask   cpu: 58%/50%   2         4         2          13m
-flask   Deployment/flask   cpu: 65%/50%   2         4         3          13m
-flask   Deployment/flask   cpu: 76%/50%   2         4         3          13m
-flask   Deployment/flask   cpu: 75%/50%   2         4         4          14m
-flask   Deployment/flask   cpu: 55%/50%   2         4         4          14m
-flask   Deployment/flask   cpu: 22%/50%   2         4         4          14m
-flask   Deployment/flask   cpu: 5%/50%    2         4         4          14m
+flask   Deployment/flask   cpu: 1%/50%   2         4         2          4m48s
+flask   Deployment/flask   cpu: 2%/50%   2         4         2          5m5s
+flask   Deployment/flask   cpu: 5%/50%   2         4         2          6m7s
+flask   Deployment/flask   cpu: 25%/50%   2         4         2          6m23s
+flask   Deployment/flask   cpu: 49%/50%   2         4         2          6m38s
+flask   Deployment/flask   cpu: 58%/50%   2         4         2          6m54s
+flask   Deployment/flask   cpu: 76%/50%   2         4         3          7m9s
+flask   Deployment/flask   cpu: 73%/50%   2         4         3          7m24s
+flask   Deployment/flask   cpu: 68%/50%   2         4         3          7m39s
+flask   Deployment/flask   cpu: 56%/50%   2         4         4          7m55s
+flask   Deployment/flask   cpu: 12%/50%   2         4         4          8m10s
+flask   Deployment/flask   cpu: 1%/50%    2         4         4          8m25s

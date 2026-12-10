@@ -1,0 +1,23 @@
+NAME        MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+flask-pdb   1               N/A               1                     8s
+nginx-pdb   1               N/A               2                     8s
+Name:           flask-pdb
+Namespace:      default
+Min available:  1
+Selector:       app=flask
+Status:
+    Allowed disruptions:  1
+    Current:              2
+    Desired:              1
+    Total:                2
+
+
+Name:           nginx-pdb
+Namespace:      default
+Min available:  1
+Selector:       app=nginx
+Status:
+    Allowed disruptions:  2
+    Current:              3
+    Desired:              1
+    Total:                3

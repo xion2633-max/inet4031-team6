@@ -194,7 +194,7 @@ kubectl apply -f manifests/
 
 kubectl patch deployment flask \
   --type strategic \
-  --patch-file manifests/flask-securitycon-patch.yaml
+  --patch-file manifests/flask-securitycontext-patch.yaml
 ```
 
 This directory contains the application's Kubernetes resources, including:
@@ -315,7 +315,7 @@ kubectl get pods -o wide -w | tee capstone/networking-cloud/evidence/pod-scaling
 Terminal 3, run the load:
 
 ```
-k6 run capstone/networking-cloud/k6/load-test.js \
+k6 run load-test.js \
   | tee capstone/networking-cloud/evidence/autoscaling-test.txt
 ```
 
