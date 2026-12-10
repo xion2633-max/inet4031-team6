@@ -97,7 +97,8 @@ docker info
 Create a new k3d cluster with the required port mapping.
 
 ```
-k3d cluster create team6 \
+k3d cluster create team6 --agents 2 \
+  --subnet 100.97.6.0/24 \
   -p "8096:80@loadbalancer" \
   --k3s-arg "--disable=traefik@server:0"
 ```
@@ -106,7 +107,7 @@ Verify the cluster:
 
 ```
 k3d cluster list
-kubectl config current-context
+kubectl config current-con
 kubectl get nodes -o wide
 ```
 
@@ -148,17 +149,35 @@ k3d image import week-2-flask:latest -c team6
 
 This makes the locally built Flask image available to Kubernetes without requiring it to be downloaded from a remote registry.
 
-## 5. Deploy Kubernetes Manifests
+## 5. Install Prometheus
+```
+helm version
+
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+helm search repo prometheus-community/prometheus --version 29.35.0
+
+kubectl create namespace monitoring
+
+helm install prometheus prometheus-community/prometheus \
+  --version 29.35.0 \
+  --namespace monitoring \
+  -f week-5/prometheus-values.yaml
+```
+
+The install takes one to two minutes. Wait for the pods:
+
+```
+kubectl get pods -n monitoring --watch      # Ctrl+C once stable
+```
+
+## 6. Deploy Kubernetes Manifests
 
 Apply the Kubernetes manifests from the `manifests/` directory:
 
 ```
 kubectl apply -f manifests/
-```
 
-If error occurs:
-
-```
 kubectl patch deployment flask \
   --type strategic \
   --patch-file manifests/flask-securitycontext-patch.yaml
@@ -177,7 +196,7 @@ This directory contains the application's Kubernetes resources, including:
 
 **Note:** If `flask-securitycontext-patch.yaml` is a patch fragment rather than a standalone Kubernetes resource, it must be applied through its intended patch mechanism instead of included in the directory-wide apply command.
 
-## 6. Verify Deployments
+## 7. Verify Deployments
 
 Check the application deployments:
 
@@ -210,7 +229,7 @@ kubectl describe pods
 kubectl get events --sort-by=.metadata.creationTimestamp
 ```
 
-## 7. Verify Application Health
+## 8. Verify Application Health
 
 Test the Flask health endpoint through the Nginx reverse proxy:
 
@@ -232,63 +251,72 @@ kubectl logs deployment/nginx
 kubectl logs deployment/db
 ```
 
+Environment Checkpoint:
+
+```
+export N=6
+k3d cluster list
+kubectl get nodes -o wide
+kubectl get deploy,svc,pods -n default
+kubectl get networkpolicy -n default
+kubectl get pods -n monitoring
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:$((8090 + N))/health
+kubectl top nodes     # can take about a minute to work on a fresh cluster
+```
+
 ## 9. Run Load Tests
 
 The project includes k6 tests for measuring baseline performance and demonstrating Kubernetes autoscaling.
 
 ### 9.1 Baseline Test
 
-Run the baseline test to measure application performance under normal traffic:
+Run the baseline test to measure application performance under normal traffic and save the baseline test output in the evidence directory:
 
-```bash
-k6 run capstone/networking-cloud/k6/baseline.js
 ```
-
-Save the baseline test output in the evidence directory:
-
-```bash
 k6 run capstone/networking-cloud/k6/baseline.js \
   | tee capstone/networking-cloud/evidence/baseline-test.txt
 ```
 
+Save one baseline snapshot of replicas and memory, taken before any load test:
+
+```
+{ kubectl get deploy; kubectl top pods -A; kubectl top nodes; free -h; } \
+  | tee capstone/networking-cloud/evidence/baseline-resources.txt
+```
+
 ### 9.2 Autoscaling Test
 
-Run the load test to generate increased traffic:
+Terminal 1, watch the HPA:
 
 ```
-k6 run load-test.js \
+kubectl get hpa -w | tee capstone/networking-cloud/evidence/hpa-over-time.txt
+```
+
+Terminal 2, watch the pods:
+
+```
+kubectl get pods -o wide -w | tee capstone/networking-cloud/evidence/pod-scaling.txt
+```
+
+Terminal 3, run the load:
+
+```
+k6 run capstone/networking-cloud/k6/load-test.js \
   | tee capstone/networking-cloud/evidence/autoscaling-test.txt
-```
-
-In a separate terminal, monitor the Horizontal Pod Autoscaler and save its scaling history:
-
-```bash
-kubectl get hpa -w \
-  | tee capstone/networking-cloud/evidence/hpa-scaling.txt
-```
-
-Monitor pod scaling and save the results:
-
-```bash
-kubectl get pods -w \
-  | tee capstone/networking-cloud/evidence/pod-scaling.txt
 ```
 
 Monitor CPU and memory utilization:
 
-```bash
-kubectl top pods \
-  | tee capstone/networking-cloud/evidence/pod-resources.txt
-
-kubectl top nodes \
-  | tee capstone/networking-cloud/evidence/node-resources.txt
+```
+kubectl top pods
+kubectl top nodes
 ```
 
 The Flask deployment should scale between 1 and 5 replicas based on CPU utilization, as configured in `flask-hpa.yaml`.
 
 After the test, verify the final replica count:
 
-```bash
+```
 kubectl get deployment flask \
   | tee capstone/networking-cloud/evidence/final-flask-replicas.txt
 
@@ -298,45 +326,59 @@ kubectl get hpa \
 
 ## 10. Run the Node Failure Drill
 
-Run the node failure drill:
+Safety first. Every container name must start with k3d-team6-:
 
-```bash
+```
+docker ps --filter name=k3d-team6-
+kubectl get pods -o wide
+```
+
+Run the node failure drill, terminal 1, watch nodes:
+
+```
+kubectl get nodes -w | tee capstone/networking-cloud/evidence/node-status.txt
+```
+
+Terminal 2, watch pods:
+
+```
+kubectl get pods -o wide -w | tee capstone/networking-cloud/evidence/pod-recovery.txt
+```
+
+Terminal 3, run the drill traffic:
+
+```
 k6 run capstone/networking-cloud/k6/drill.js \
   | tee capstone/networking-cloud/evidence/node-failure-drill.txt
 ```
 
-Follow the node-stop and recovery procedure documented for the appropriate environment.
+Terminal 4, stop and restart one agent while k6 runs, recording both times:
+```
+# 1 minute into k6
+echo "STOP  $(date -Is)  k3d-team6-agent-0" | tee -a capstone/networking-cloud/evidence/drill-times.txt
+docker stop k3d-team6-agent-0
 
-Monitor node status and save the results:
+# wait at least 3 minutes while k6 is still running
 
-```bash
-kubectl get nodes -w \
-  | tee capstone/networking-cloud/evidence/node-status.txt
+echo "START $(date -Is)  k3d-team6-agent-0" | tee -a capstone/networking-cloud/evidence/drill-times.txt
+docker start k3d-team6-agent-0
 ```
 
-Monitor pod placement and recovery:
+Watch terminal one until k3d-team6-agent-0 is ready.
 
-```bash
-kubectl get pods -o wide -w \
-  | tee capstone/networking-cloud/evidence/pod-recovery.txt
+When k6 finishes and the node is Ready again, press Ctrl+C in terminals 1 and 2. Do not press Ctrl+C in terminal 3 before k6 ends, or the summary is cut short.
+
+PodDisruptionBudget evidence:
 ```
-
-Monitor the application endpoint:
-
-```bash
-curl -i http://localhost:8096/health \
-  2>&1 | tee capstone/networking-cloud/evidence/node-failure-health-check.txt
+kubectl get pdb | tee capstone/networking-cloud/evidence/pdb.txt
+kubectl describe pdb | tee -a capstone/networking-cloud/evidence/pdb.txt
 ```
-
-Record failure timestamps, recovery timestamps, and application availability.
-
-**Note:** A single-node k3d cluster is not sufficient to demonstrate recovery onto another node. Use the designated multi-node test environment for node-failure and rescheduling evidence.
 
 ## 11. Save Evidence
 
 Save test results and supporting evidence in:
 
-```text
+```
 capstone/networking-cloud/evidence/
 ```
 
@@ -353,7 +395,7 @@ Evidence should include:
 
 To review the collected evidence files:
 
-```bash
+```
 ls -lh capstone/networking-cloud/evidence/
 ```
 
@@ -372,13 +414,13 @@ The following files provide additional project information:
 
 When finished testing, delete the k3d cluster:
 
-```bash
+```
 k3d cluster delete team6
 ```
 
 Verify that it has been removed:
 
-```bash
+```
 k3d cluster list
 ```
 

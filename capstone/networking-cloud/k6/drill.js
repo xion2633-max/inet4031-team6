@@ -18,5 +18,8 @@ export const options = {
 export default function () {
   const res = http.get(`${BASE_URL}/health`, { timeout: '5s' });
   check(res, { 'status is 200': (r) => r.status === 200 });
+  if (res.status !== 200) {
+  console.log(`${new Date().toISOString()} status=${res.status} error=${res.error} duration_ms=${Math.round(res.timings.duration)}`);
+  }
   sleep(1);
 }

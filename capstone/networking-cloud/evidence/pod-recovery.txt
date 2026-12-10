@@ -1,0 +1,14 @@
+NAME                     READY   STATUS    RESTARTS       AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+db-78bcbc9bd4-bqpvh      1/1     Running   0              56m   10.42.2.6    k3d-team6-agent-1    <none>           <none>
+flask-d9cfd7686-hxt85    1/1     Running   0              52m   10.42.2.7    k3d-team6-agent-1    <none>           <none>
+flask-d9cfd7686-z695g    1/1     Running   2 (3m9s ago)   43m   10.42.1.17   k3d-team6-agent-0    <none>           <none>
+nginx-846588d4d9-gszfj   1/1     Running   2 (3m9s ago)   56m   10.42.1.16   k3d-team6-agent-0    <none>           <none>
+nginx-846588d4d9-hp5d5   1/1     Running   0              56m   10.42.2.4    k3d-team6-agent-1    <none>           <none>
+nginx-846588d4d9-n5phv   1/1     Running   0              56m   10.42.0.5    k3d-team6-server-0   <none>           <none>
+flask-d9cfd7686-z695g    1/1     Running   2 (5m14s ago)   45m   10.42.1.17   k3d-team6-agent-0    <none>           <none>
+nginx-846588d4d9-gszfj   1/1     Running   2 (5m14s ago)   58m   10.42.1.16   k3d-team6-agent-0    <none>           <none>
+flask-d9cfd7686-z695g    0/1     Unknown   2               47m   <none>       k3d-team6-agent-0    <none>           <none>
+nginx-846588d4d9-gszfj   0/1     Unknown   2               60m   <none>       k3d-team6-agent-0    <none>           <none>
+flask-d9cfd7686-z695g    1/1     Running   3 (6s ago)      47m   10.42.1.20   k3d-team6-agent-0    <none>           <none>
+nginx-846588d4d9-gszfj   0/1     Running   3 (9s ago)      60m   10.42.1.23   k3d-team6-agent-0    <none>           <none>
+nginx-846588d4d9-gszfj   1/1     Running   3 (10s ago)     60m   10.42.1.23   k3d-team6-agent-0    <none>           <none>

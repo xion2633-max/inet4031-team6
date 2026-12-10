@@ -1,0 +1,4 @@
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE
+flask   2/2     2            2           20m
+NAME    REFERENCE          TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+flask   Deployment/flask   cpu: 2%/50%   2         4         2          20m

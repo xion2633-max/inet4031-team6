@@ -1,0 +1,15 @@
+NAME                     READY   STATUS    RESTARTS   AGE     IP          NODE                 NOMINATED NODE   READINESS GATES
+db-78bcbc9bd4-bqpvh      1/1     Running   0          11m     10.42.2.6   k3d-team6-agent-1    <none>           <none>
+flask-d9cfd7686-hxt85    1/1     Running   0          7m48s   10.42.2.7   k3d-team6-agent-1    <none>           <none>
+flask-d9cfd7686-tn5ds    1/1     Running   0          7m44s   10.42.0.7   k3d-team6-server-0   <none>           <none>
+nginx-846588d4d9-gszfj   1/1     Running   0          11m     10.42.1.5   k3d-team6-agent-0    <none>           <none>
+nginx-846588d4d9-hp5d5   1/1     Running   0          11m     10.42.2.4   k3d-team6-agent-1    <none>           <none>
+nginx-846588d4d9-n5phv   1/1     Running   0          11m     10.42.0.5   k3d-team6-server-0   <none>           <none>
+flask-d9cfd7686-z695g    0/1     Pending   0          0s      <none>      <none>               <none>           <none>
+flask-d9cfd7686-z695g    0/1     Pending   0          0s      <none>      k3d-team6-agent-0    <none>           <none>
+flask-d9cfd7686-z695g    0/1     ContainerCreating   0          0s      <none>      k3d-team6-agent-0    <none>           <none>
+flask-d9cfd7686-z695g    1/1     Running             0          5s      10.42.1.8   k3d-team6-agent-0    <none>           <none>
+flask-d9cfd7686-m9g52    0/1     Pending             0          0s      <none>      <none>               <none>           <none>
+flask-d9cfd7686-m9g52    0/1     Pending             0          1s      <none>      k3d-team6-server-0   <none>           <none>
+flask-d9cfd7686-m9g52    0/1     ContainerCreating   0          1s      <none>      k3d-team6-server-0   <none>           <none>
+flask-d9cfd7686-m9g52    1/1     Running             0          3s      10.42.0.8   k3d-team6-server-0   <none>           <none>
